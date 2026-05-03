@@ -10,7 +10,7 @@ import { parseFileContent } from './fileParser';
 export default function App() {
   // ── State ──
   const kb = useMemo(() => new KnowledgeBase(), []);
-  const [apiKey, setApiKey] = useState('');
+  const [apiKey, setApiKey] = useState(import.meta.env.VITE_GROQ_API_KEY || '');
   const [isInitialized, setIsInitialized] = useState(false);
   const [messages, setMessages] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
